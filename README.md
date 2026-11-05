@@ -39,7 +39,7 @@ This starts three workloads:
 
 - `shop/checkout`: a Python service that exposes Prometheus metrics on its
   `http` port. About 15% of its requests fail with a 502.
-- `shop/loadgen`: sends the checkout service five requests a second.
+- `shop/loadgen`: sends the checkout service about two requests a second.
 - `alert-sink/alert-sink`: an Alertmanager webhook receiver that logs every
   notification it gets. Follow it with
   `kubectl -n alert-sink logs -f deploy/alert-sink`.
