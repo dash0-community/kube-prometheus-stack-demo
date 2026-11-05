@@ -73,3 +73,16 @@ grafana:
     existingSecret: grafana-admin
     userKey: admin-user
     passwordKey: admin-password
+
+# kind, like most managed clusters, doesn't expose these components' metrics
+# endpoints to the cluster network, so their targets are down and their alerts
+# fire. Disabling a component removes its ServiceMonitor, its alerting and
+# recording rules, and its Grafana dashboard.
+kubeControllerManager:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeEtcd:
+  enabled: false
+kubeProxy:
+  enabled: false
