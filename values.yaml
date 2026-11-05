@@ -1,0 +1,51 @@
+# Values for kube-prometheus-stack 96.2.0.
+# Install with:
+#   helm upgrade --install kps oci://ghcr.io/prometheus-community/charts/kube-prometheus-stack \
+#     --version 96.2.0 --namespace monitoring --create-namespace -f values.yaml
+
+prometheus:
+  prometheusSpec:
+    # The default is an emptyDir, so every restart loses all metrics.
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          accessModes: ["ReadWriteOnce"]
+          resources:
+            requests:
+              storage: 10Gi
+    # Drop data after 15 days, or earlier if the TSDB passes 8GB, so it never
+    # fills the 10Gi volume. The chart's default is 10d with no size limit.
+    retention: 15d
+    retentionSize: 8GB
+    # The default sets no requests or limits.
+    resources:
+      requests:
+        cpu: 100m
+        memory: 512Mi
+      limits:
+        memory: 1Gi
+
+alertmanager:
+  alertmanagerSpec:
+    # Keeps silences and the notification log across restarts.
+    storage:
+      volumeClaimTemplate:
+        spec:
+          accessModes: ["ReadWriteOnce"]
+          resources:
+            requests:
+              storage: 1Gi
+    resources:
+      requests:
+        cpu: 10m
+        memory: 64Mi
+      limits:
+        memory: 128Mi
+
+prometheusOperator:
+  resources:
+    requests:
+      cpu: 10m
+      memory: 64Mi
+    limits:
+      memory: 128Mi
