@@ -26,6 +26,19 @@ prometheus:
         memory: 1Gi
 
 alertmanager:
+  # Helm merges this map into the chart's default config, so the default
+  # route tree, the Watchdog route and the inhibit rules stay. Lists are
+  # replaced, not merged: `receivers` must keep `null`, because the default
+  # Watchdog route still points at it.
+  config:
+    route:
+      receiver: alert-sink
+    receivers:
+      - name: "null"
+      - name: alert-sink
+        webhook_configs:
+          - url: http://alert-sink.alert-sink.svc:8080/alerts
+            send_resolved: true
   alertmanagerSpec:
     # Keeps silences and the notification log across restarts.
     storage:

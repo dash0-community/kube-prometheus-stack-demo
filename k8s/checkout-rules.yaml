@@ -1,0 +1,29 @@
+# An alerting rule for the checkout service.
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: checkout
+  namespace: shop
+  labels:
+    release: kps          # rules are selected by the same label as monitors
+spec:
+  groups:
+    - name: checkout
+      rules:
+        - alert: CheckoutHighErrorRate
+          # Grouping by namespace keeps the label on the result, so the alert
+          # says which namespace failed. The last line skips namespaces with
+          # less than one request a second, where a few errors are noise.
+          expr: |
+            sum by (namespace) (rate(checkout_requests_total{status=~"5.."}[5m]))
+              / sum by (namespace) (rate(checkout_requests_total[5m])) > 0.05
+            and sum by (namespace) (rate(checkout_requests_total[5m])) > 1
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: More than 5% of checkout requests are failing.
+            description:
+              "{{ $value | humanizePercentage }} of checkout requests in {{
+              $labels.namespace }} failed over the last 5 minutes."
+            runbook_url: https://runbooks.example.com/checkout-high-error-rate
