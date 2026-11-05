@@ -1,0 +1,9 @@
+# A single-node kind cluster for the kube-prometheus-stack demo.
+# kind leaves the control-plane metrics endpoints on 127.0.0.1, like most
+# clusters where you don't manage the control plane yourself.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: kps-demo
+nodes:
+  - role: control-plane
+    image: kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5
