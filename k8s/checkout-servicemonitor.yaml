@@ -1,0 +1,17 @@
+# Tells Prometheus to scrape the checkout Service's `http` port.
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: checkout
+  namespace: shop
+  labels:
+    # The chart's Prometheus only selects monitors with this label, in any
+    # namespace. Its value is the Helm release name.
+    release: kps
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: checkout
+  endpoints:
+    - port: http          # the Service port's name, not its number
+      interval: 15s
