@@ -32,7 +32,7 @@ doesn't expose.
 kind create cluster --config kind-config.yaml
 docker build -t kps-demo/shop:1.0.0 app/
 kind load docker-image kps-demo/shop:1.0.0 --name kps-demo
-kubectl apply -f k8s/
+kubectl apply -f k8s/shop.yaml -f k8s/alert-sink.yaml
 ```
 
 This starts three workloads:
