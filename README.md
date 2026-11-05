@@ -95,6 +95,22 @@ kubectl -n monitoring port-forward svc/kps-grafana 3000:80           # Grafana
   password with
   `kubectl -n monitoring get secret kps-grafana -o jsonpath='{.data.admin-password}' | base64 -d`.
 
+## Upgrade
+
+Before each major upgrade, read that version's entry in the chart's
+[UPGRADE.md](https://github.com/prometheus-community/helm-charts/blob/main/charts/kube-prometheus-stack/UPGRADE.md),
+go one major version at a time, and apply the new version's CRDs first:
+
+```bash
+./upgrade-crds.sh <version>
+helm upgrade kps oci://ghcr.io/prometheus-community/charts/kube-prometheus-stack \
+  --version <version> --namespace monitoring -f values.yaml --wait
+```
+
+A release first installed with Helm 3 keeps using client-side apply, which
+silently drops fields the old CRDs don't know. Add `--server-side=true` to the
+`helm upgrade` to switch it to server-side apply.
+
 ## Send it to Dash0
 
 The demo runs entirely on your machine and sends nothing over OTLP. To get the
