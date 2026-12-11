@@ -15,16 +15,16 @@ doesn't expose.
 
 | Component             | Version                        |
 | --------------------- | ------------------------------ |
-| kube-prometheus-stack | 92.18.0                        |
-| Prometheus Operator   | v0.94.2                        |
+| kube-prometheus-stack | 96.2.0                         |
+| Prometheus Operator   | v0.95.2                        |
 | Kubernetes (kind)     | v1.37.0, kind v0.33.0          |
-| Helm                  | v3.22.1                        |
+| Helm                  | v4.3.3                         |
 
 ## Requirements
 
 - Docker, with about 4 GB of memory free
 - [kind](https://kind.sigs.k8s.io/docs/user/quick-start/#installation) v0.33.0
-- `kubectl` and Helm 3.8 or later
+- `kubectl` and Helm 4
 
 ## Start the cluster and the demo workloads
 
@@ -50,7 +50,7 @@ On `main`, install the chart with its defaults:
 
 ```bash
 helm install kps oci://ghcr.io/prometheus-community/charts/kube-prometheus-stack \
-  --version 92.18.0 --namespace monitoring --create-namespace --wait
+  --version 96.2.0 --namespace monitoring --create-namespace --wait
 ```
 
 On `final`, install it with the values file the guide builds. Create the
@@ -61,7 +61,7 @@ kubectl create namespace monitoring
 kubectl -n monitoring create secret generic grafana-admin \
   --from-literal=admin-user=admin --from-literal=admin-password='change-me'
 helm upgrade --install kps oci://ghcr.io/prometheus-community/charts/kube-prometheus-stack \
-  --version 92.18.0 --namespace monitoring -f values.yaml --wait
+  --version 96.2.0 --namespace monitoring -f values.yaml --wait
 kubectl apply -f k8s/
 ```
 
