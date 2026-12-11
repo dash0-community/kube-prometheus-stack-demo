@@ -1,10 +1,24 @@
+<p align="center">
+  <a href="https://www.dash0.com/?utm_source=github&utm_medium=demo-repo&utm_campaign=kube-prometheus-stack-demo">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/dash0-logo-dark.svg">
+      <img alt="Dash0" src=".github/assets/dash0-logo-light.svg" height="32">
+    </picture>
+  </a>
+</p>
+
 # kube-prometheus-stack on kind
 
-The companion repository for Dash0's guide to kube-prometheus-stack. It runs
-the chart on a local [kind](https://kind.sigs.k8s.io/) cluster next to a small
-checkout service, and builds up a values file that keeps its data, scrapes the
-service, delivers alerts, and stays quiet about control-plane components kind
-doesn't expose.
+The companion project for Dash0's
+[guide to kube-prometheus-stack](https://www.dash0.com/guides/kube-prometheus-stack?utm_source=github&utm_medium=demo-repo&utm_campaign=kube-prometheus-stack-demo).
+It runs the chart on a local [kind](https://kind.sigs.k8s.io/) cluster next to
+a small checkout service, and builds up a values file that keeps its data,
+scrapes the service, delivers alerts, and stays quiet about control-plane
+components kind doesn't expose.
+
+<!-- demo:start -->
+
+## Branches
 
 | Branch  | What it holds                                                                  |
 | ------- | ------------------------------------------------------------------------------ |
@@ -26,7 +40,9 @@ doesn't expose.
 - [kind](https://kind.sigs.k8s.io/docs/user/quick-start/#installation) v0.33.0
 - `kubectl` and Helm 4
 
-## Start the cluster and the demo workloads
+## Run it
+
+### Start the cluster and the demo workloads
 
 ```bash
 kind create cluster --config kind-config.yaml
@@ -39,12 +55,12 @@ This starts three workloads:
 
 - `shop/checkout`: a Python service that exposes Prometheus metrics on its
   `http` port. About 15% of its requests fail with a 502.
-- `shop/loadgen`: sends the checkout service about two requests a second.
+- `shop/loadgen`: sends the checkout service between two and three requests a second.
 - `alert-sink/alert-sink`: an Alertmanager webhook receiver that logs every
   notification it gets. Follow it with
   `kubectl -n alert-sink logs -f deploy/alert-sink`.
 
-## Install kube-prometheus-stack
+### Install kube-prometheus-stack
 
 On `main`, install the chart with its defaults:
 
@@ -65,7 +81,7 @@ helm upgrade --install kps oci://ghcr.io/prometheus-community/charts/kube-promet
 kubectl apply -f k8s/
 ```
 
-## Look at the result
+### Look at the result
 
 ```bash
 kubectl -n monitoring port-forward svc/prometheus-operated 9090      # Prometheus
@@ -79,12 +95,36 @@ kubectl -n monitoring port-forward svc/kps-grafana 3000:80           # Grafana
   password with
   `kubectl -n monitoring get secret kps-grafana -o jsonpath='{.data.admin-password}' | base64 -d`.
 
+## Send it to Dash0
+
+The demo runs entirely on your machine and sends nothing over OTLP. To get the
+same ServiceMonitors, PodMonitors, and PrometheusRules into
+[Dash0](https://www.dash0.com/?utm_source=github&utm_medium=demo-repo&utm_campaign=kube-prometheus-stack-demo), install the Dash0 operator with
+[Prometheus CRD support](https://www.dash0.com/docs/dash0/monitoring/kubernetes/dash0-operator/metrics-and-scraping?utm_source=github&utm_medium=demo-repo&utm_campaign=kube-prometheus-stack-demo)
+enabled.
+
+No Dash0 account yet?
+[Start a free trial](https://www.dash0.com/sign-up?utm_source=github&utm_medium=demo-repo&utm_campaign=kube-prometheus-stack-demo).
+
 ## Clean up
 
 ```bash
 kind delete cluster --name kps-demo
 ```
 
+<!-- demo:end -->
+
+## About Dash0
+
+[Dash0](https://www.dash0.com/?utm_source=github&utm_medium=demo-repo&utm_campaign=kube-prometheus-stack-demo)
+is OpenTelemetry-native observability that closes the loop between the code
+you ship and how it runs in production. You see logs, metrics and traces
+together, find what broke and why, and take the fix back to your code, all
+from the same signals.
+
+Find more hands-on guides at
+[dash0.com/guides](https://www.dash0.com/guides?utm_source=github&utm_medium=demo-repo&utm_campaign=kube-prometheus-stack-demo).
+
 ## License
 
-Apache License 2.0. See [LICENSE](LICENSE).
+Apache-2.0. See [LICENSE](LICENSE).
