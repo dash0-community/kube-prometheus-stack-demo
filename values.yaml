@@ -63,17 +63,6 @@ prometheusOperator:
     limits:
       memory: 128Mi
 
-grafana:
-  # Since chart 79.0.0 the admin password is random unless you set one. Read
-  # it from a Secret you manage, so `helm template` (and Argo CD) render the
-  # same password every time. Create it before installing:
-  #   kubectl -n monitoring create secret generic grafana-admin \
-  #     --from-literal=admin-user=admin --from-literal=admin-password='...'
-  admin:
-    existingSecret: grafana-admin
-    userKey: admin-user
-    passwordKey: admin-password
-
 # kind, like most managed clusters, doesn't expose these components' metrics
 # endpoints to the cluster network, so their targets are down and their alerts
 # fire. Disabling a component removes its ServiceMonitor, its alerting and

@@ -69,15 +69,11 @@ helm install kps oci://ghcr.io/prometheus-community/charts/kube-prometheus-stack
   --version 96.2.0 --namespace monitoring --create-namespace --wait
 ```
 
-On `final`, install it with the values file the guide builds. Create the
-Grafana admin Secret first:
+On `final`, install it with the values file the guide builds:
 
 ```bash
-kubectl create namespace monitoring
-kubectl -n monitoring create secret generic grafana-admin \
-  --from-literal=admin-user=admin --from-literal=admin-password='change-me'
 helm upgrade --install kps oci://ghcr.io/prometheus-community/charts/kube-prometheus-stack \
-  --version 96.2.0 --namespace monitoring -f values.yaml --wait
+  --version 96.2.0 --namespace monitoring --create-namespace -f values.yaml --wait
 kubectl apply -f k8s/
 ```
 
@@ -91,8 +87,8 @@ kubectl -n monitoring port-forward svc/kps-grafana 3000:80           # Grafana
 
 - Prometheus targets: <http://localhost:9090/targets>
 - Alertmanager: <http://localhost:9093>
-- Grafana: <http://localhost:3000>, user `admin`. On `main`, read the generated
-  password with
+- Grafana: <http://localhost:3000>, user `admin`. Read the generated password
+  with
   `kubectl -n monitoring get secret kps-grafana -o jsonpath='{.data.admin-password}' | base64 -d`.
 
 ## Upgrade
